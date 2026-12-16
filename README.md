@@ -10,7 +10,6 @@
 <img src="./assets/about.svg" width="100%" alt="About me" />
 <img src="./assets/stack.svg" width="100%" alt="Tech stack" />
 <img src="./assets/divider-activity.svg" width="100%" alt="Activity" />
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=LuLucute-tw&bg_color=151214&color=9a8f93&line=ff3b5c&point=ffffff&area=true&area_color=ff3b5c&hide_border=true&radius=16&title_color=f5eef0&custom_title=contributions" width="100%" alt="Contribution graph" />
 <img src="https://streak-stats.demolab.com?user=LuLucute-tw&background=151214&border=151214&stroke=2e2427&ring=ff3b5c&fire=ffffff&currStreakNum=f5eef0&sideNums=f5eef0&currStreakLabel=ff3b5c&sideLabels=9a8f93&dates=9a8f93&border_radius=16&card_width=1000" width="100%" alt="Streak" />
 <!-- snake SVGs are rebuilt daily by .github/workflows/snake.yml -->
 <picture>
