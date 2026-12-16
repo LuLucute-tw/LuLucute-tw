@@ -339,10 +339,13 @@ def hero() -> str:
 
 # ───────────────────────── about ─────────────────────────
 def about() -> str:
-    W, H = 1000, 300
+    # code box grows with ABOUT; card grows with whichever column is taller
+    box_h = (148 + len(ABOUT) * 20) + 18 - 70
+    now_bottom = 132 + (len(NOW) - 1) * 46 + 14
+    W, H = 1000, max(70 + box_h, now_bottom) + 30
     b = [card(W, H), header(40, 46, "01", "about", "關於我", W - 80)]
     # left: code-ish profile
-    b.append(f'<rect x="40" y="70" width="560" height="196" rx="14" fill="#0f0f15" stroke="#fff" stroke-opacity=".06"/>')
+    b.append(f'<rect x="40" y="70" width="560" height="{box_h}" rx="14" fill="#0f0f15" stroke="#fff" stroke-opacity=".06"/>')
     for i, c in enumerate(["#ff6b81", GOLD, MINT]):
         b.append(f'<circle cx="{60 + i * 16}" cy="90" r="5" fill="{c}" fill-opacity=".85"/>')
     b.append(text(580, 94, "lulucute.ts", size=11.5, fill=MUTED, font=MONO, anchor="end"))
