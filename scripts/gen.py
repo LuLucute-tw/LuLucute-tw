@@ -65,7 +65,6 @@ STACK = [  # row label, [(name, dot color)]
 # 專案卡：新增 / 刪除 / 調順序都只要改這裡，README 會自動跟著改。
 #   title      卡片標題
 #   url        點卡片要去的網址
-#   icon       左上角的一個字或符號
 #   lang       語言（顯示在標題下面）
 #   lang_color 語言前面小圓點的顏色
 #   lines      兩行說明，第一行白字、第二行灰字
@@ -73,28 +72,24 @@ PROJECTS = [
     {
         "title": "weichen-wendao",
         "url": "https://github.com/LuLucute-tw/weichen-wendao",
-        "icon": "微",
         "lang": "TypeScript", "lang_color": "#3178c6",
         "lines": ["微塵問道 — 凡人流文字修仙網頁遊戲", "從凡人一步步修煉成仙的放置 / 文字冒險"],
     },
     {
         "title": "GDGoC_CYCU_WebSite",
         "url": "https://github.com/LuLucute-tw/GDGoC_CYCU_WebSite",
-        "icon": "G",
         "lang": "TypeScript", "lang_color": "#3178c6",
         "lines": ["GDGoC CYCU 社團官網與網頁小遊戲", "refactored · 中原大學 Google 開發者社群"],
     },
     {
         "title": "Discord-RPG-bot",
         "url": "https://github.com/LuLucute-tw/Discord-RPG-bot",
-        "icon": "⚔",
         "lang": "JavaScript", "lang_color": "#f7df1e",
         "lines": ["在 Discord 裡打怪、升級、撿裝備", "一隻文字 RPG 機器人"],
     },
     {
         "title": "lulucute.dev",
         "url": "https://lulucute.dev",
-        "icon": "~",
         "lang": "Website", "lang_color": LAV,
         "lines": ["個人作品集與部落格", "more projects & notes over there ↗"],
     },
@@ -410,15 +405,14 @@ def divider(num: str, en: str, zh: str) -> str:
 
 
 # ───────────────────────── project cards ─────────────────────────
-def project(glyph, title, lang, lc, lines, accent) -> str:
+def project(title, lang, lc, lines, accent) -> str:
     W, H = 490, 186
-    b = [card(W, H),
-         f'<circle class="breathe" cx="{W - 40}" cy="{H + 10}" r="120" fill="{accent}" fill-opacity=".10"/>',
-         f'<g class="pop" style="animation-delay:.1s"><rect x="26" y="26" width="50" height="50" rx="13" '
-         f'fill="{accent}" fill-opacity=".14" stroke="{accent}" stroke-opacity=".5"/>'
-         f'{text(51, 59, glyph, size=24, fill=accent, weight=700, anchor="middle")}</g>',
-         f'<g class="up" style="animation-delay:.2s">{text(94, 48, title, size=19, weight=700)}'
-         f'<circle cx="99" cy="67" r="4.5" fill="{lc}"/>{text(110, 71.5, lang, size=12.5, fill=MUTED, font=MONO)}</g>',
+    b = [f'<defs><clipPath id="pc"><rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="22"/></clipPath></defs>',
+         card(W, H),
+         f'<g clip-path="url(#pc)"><circle class="breathe" cx="{W - 40}" cy="{H + 10}" r="120" '
+         f'fill="{accent}" fill-opacity=".10"/></g>',
+         f'<g class="up" style="animation-delay:.15s">{text(28, 50, title, size=20, weight=700)}'
+         f'<circle cx="33" cy="70" r="4.5" fill="{lc}"/>{text(44, 74.5, lang, size=12.5, fill=MUTED, font=MONO)}</g>',
          f'<g class="nudge"><path d="M{W - 46} 52 L{W - 30} 36 M{W - 42} 36 H{W - 30} V48" fill="none" '
          f'stroke="{MUTED}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>']
     for i, ln in enumerate(lines):
@@ -466,7 +460,7 @@ def main() -> None:
     entries = []
     for i, p in enumerate(PROJECTS):
         fn = f"project-{slug(p['title'])}.svg"
-        files[fn] = project(p["icon"], p["title"], p["lang"], p["lang_color"], p["lines"],
+        files[fn] = project(p["title"], p["lang"], p["lang_color"], p["lines"],
                             accents[i % len(accents)])
         entries.append((fn, p))
     for fn, content in files.items():
