@@ -1,9 +1,5 @@
-"""Generate the animated SVG cards used by README.md.
-
-只要改下面的 CONTENT 區塊就好：
-  · 在 GitHub 網頁上直接編輯這個檔案並 commit，
-    .github/workflows/cards.yml 會自動重畫卡片、更新 README 的專案列表。
-  · 想在自己電腦跑也可以：pip install pillow && python scripts/gen.py
+"""
+Generate the animated SVG cards used by README.md.
 """
 from __future__ import annotations
 
@@ -46,11 +42,11 @@ ABOUT = [  # key, value-as-tokens [(text, color)]
     ("based_in", [('"Taiwan"', MINT)]),
     ("learning", [("[", MUTED), ('"frontend"', MINT), (", ", MUTED), ('"backend"', MINT),
                   (", ", MUTED), ('"network"', MINT), ("]", MUTED)]),
-    ("building", [('"微塵問道 — 文字修仙網頁遊戲"', MINT)]),
+    ("building", [('"billing"', MINT)]),
     ("motto", [('"turn ideas into projects ✦"', MINT)]),
 ]
 NOW = [
-    ("正在做", "微塵問道：凡人流修仙網頁遊戲"),
+    ("正在做", "billing"),
     ("社團", "GDGoC CYCU 網站與網頁遊戲"),
     ("探索", "網路架構 · 後端服務 · 部署"),
 ]
