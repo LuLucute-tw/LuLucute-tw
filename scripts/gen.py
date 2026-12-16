@@ -48,7 +48,7 @@ ABOUT = [  # key, value-as-tokens [(text, color)]
 NOW = [
     ("正在做", "billing"),
     ("社團", "還沒有社團"),
-    ("探索", "網路架構 · 後端服務 · 部署"),
+    ("探索", "網路架構 · 後端服務 · 部署 · 資安"),
 ]
 
 STACK = [  # row label, [(name, dot color)]
