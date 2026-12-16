@@ -47,7 +47,7 @@ ABOUT = [  # key, value-as-tokens [(text, color)]
 ]
 NOW = [
     ("正在做", "billing"),
-    ("社團", "GDGoC CYCU 網站與網頁遊戲"),
+    ("社團", "還沒有社團"),
     ("探索", "網路架構 · 後端服務 · 部署"),
 ]
 
