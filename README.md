@@ -10,8 +10,9 @@
 <img src="./assets/about.svg" width="100%" alt="About me" />
 <img src="./assets/stack.svg" width="100%" alt="Tech stack" />
 <img src="./assets/divider-activity.svg" width="100%" alt="Activity" />
+<img src="https://raw.githubusercontent.com/LuLucute-tw/LuLucute-tw/output/activity.svg" width="100%" alt="Contributions in the last 31 days" />
 <img src="https://streak-stats.demolab.com?user=LuLucute-tw&background=151214&border=151214&stroke=2e2427&ring=ff3b5c&fire=ffffff&currStreakNum=f5eef0&sideNums=f5eef0&currStreakLabel=ff3b5c&sideLabels=9a8f93&dates=9a8f93&border_radius=16&card_width=1000" width="100%" alt="Streak" />
-<!-- snake SVGs are rebuilt daily by .github/workflows/snake.yml -->
+<!-- activity.svg + snake SVGs are rebuilt daily by .github/workflows/snake.yml -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LuLucute-tw/LuLucute-tw/output/snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LuLucute-tw/LuLucute-tw/output/snake.svg" />
